@@ -1,7 +1,11 @@
 # Alacritty configuration (v0.16+)
 
+# TERM must describe *Alacritty itself*, not tmux. tmux sets the inner TERM
+# via `default-terminal "tmux-256color"` in ~/.tmux.conf. Claiming
+# tmux-256color here made tmux think it was nested inside another tmux, which
+# broke host-terminal detection and leaked OSC 11 colour replies into panes.
 [env]
-TERM = "tmux-256color"
+TERM = "alacritty"
 
 [window]
 opacity = 0.95
