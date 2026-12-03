@@ -1,0 +1,128 @@
+# Hardpoint settings. Only what differs from the built-in settings needs to be here.
+
+[update]
+catalog = true
+
+# Smooth 45-minute dusk/dawn ramp; night stays clearly legible on Moonlander hardware.
+[brightness]
+day = 1.0
+night = 0.80
+night_start = 21
+night_end = 7
+ramp_mins = 45
+
+# Cool quiet charcoal by day, warm low-blue charcoal at night; 2-minute hold on finished green keys.
+[lighting]
+idle = "release"
+base = "#0a0c10"
+base_night = "#140a04"
+done_hold_secs = 120
+fixed_holds_idle = false
+promote_done = true
+
+[lighting.layers]
+"1" = "#081424"
+"2" = "#180a24"
+"3" = "#081c14"
+
+[colors]
+running = "#0090ff"
+needs-you = "#ffa000"
+done = "#00d060"
+failed = "#ff3030"
+alert = "#c040ff"
+flash = "#b8eeff"
+
+# Aggregate per-key, per-layer press counts (counts only: no text, order or timing).
+[telemetry]
+enabled = true
+
+# Dedicated physical Approve/Keep (left bottom row, 2nd from left) and Decline/Revert
+# (right bottom row, 2nd from right) — both confirmed 0 presses across 115,654 keystrokes.
+[gate]
+key = 28
+decline_key = 66
+
+# Pressing a lit pressable agent slot focuses the matching tmux pane + raises Alacritty.
+# Pressing the violet alert slot pops a desktop notification with the hardware watch alert.
+[actions]
+agent_press = """HARDPOINT_TERMINAL=Alacritty "$HOME/.config/hardpoint/scripts/focus-session.sh" ; echo "$(date +%H:%M:%S) key=$HARDPOINT_KEY state=$HARDPOINT_STATE source=$HARDPOINT_SOURCE title=$HARDPOINT_TITLE" >> "$HOME/.local/state/hardpoint/actions.log\""""
+
+# Zone 1: Right inner column (rows 1 & 3) — pressable agent slots
+[[slot]]
+key = 36
+kind = "agent"
+pressable = true
+
+[[slot]]
+key = 50
+kind = "agent"
+pressable = true
+
+# Zone 2: Left top-inner corner (0 presses) — dedicated violet/coral hardware watch inbox
+[[slot]]
+key = 6
+kind = "alert"
+pressable = true
+
+# Zone 1 overflow (display-only)
+[[slot]]
+key = 13
+kind = "agent"
+
+[[slot]]
+key = 20
+kind = "agent"
+
+[[slot]]
+key = 43
+kind = "agent"
+
+# Zone 4: Left outer row 2 (0 presses) — one-press read-only workstation preflight
+[[slot]]
+key = 7
+kind = "fixed"
+pressable = true
+color = "#00c8c8"
+command = "$HOME/.config/hardpoint/scripts/preflight-notify.sh"
+
+# Corner hardware status LEDs (independent of key RGB matrix):
+# Left half:  0=running, 1=needs-you, 2=gate approval waiting
+# Right half: 3=hardware alert, 4=microphone live ("on air"), 5=urgent agent queue overflow
+[status_leds]
+running = 0
+needs_you = 1
+waiting = 2
+alert = 3
+mic = 4
+overflow = 5
+
+# Hardware watches (always route to key 6 [AL] + right corner LED 3, never agent keys).
+[[watch]]
+device = "apple/macbook-pro-mac16-6"
+capability = "battery.level"
+below = 20
+say = "Laptop battery is low"
+color = "#c040ff"
+
+[[watch]]
+device = "logitech/mx-master-3"
+capability = "battery.level"
+below = 15
+say = "Mouse battery is low"
+color = "#c040ff"
+
+[[watch]]
+device = "bose/nc-700"
+capability = "battery.level"
+below = 20
+say = "Bose headphones battery is low"
+color = "#c040ff"
+
+[[watch]]
+device = "seagate/expansion-2322"
+capability = "storage.health"
+equals = "Failing"
+say = "External drive reports Failing"
+color = "#ff5020"
+every_secs = 3600
