@@ -1,0 +1,43 @@
+# Circadian brightness, palette, action-queue priority, and composable C+D+E lighting effects.
+
+# Smooth 45-minute dusk/dawn ramp; night stays clearly legible on Moonlander hardware.
+[brightness]
+day = 1.0
+night = 0.80
+night_start = 21
+night_end = 7
+ramp_mins = 45
+
+# Cool quiet charcoal by day, warm low-blue charcoal at night; 2-minute hold on finished green keys.
+[lighting]
+idle = "release"
+base = "#0a0c10"
+base_night = "#140a04"
+done_hold_secs = 120
+fixed_holds_idle = false
+promote_done = true
+
+[lighting.layers]
+"1" = "#081424"
+"2" = "#180a24"
+"3" = "#081c14"
+
+# Composable dynamic effects (slots + gate approvals always paint crisply on top):
+#   C: Living Horizon circadian gradient + subtle OpenCode fleet tide (calms while typing)
+#   D: Automatic top-row "On-Air" mic rim + telemetry-guided smart layer heatmap
+#   E: Subtle reactive afterglow on recently pressed keys (flip key_trail = false anytime)
+[lighting.effects]
+ambient = "horizon"
+quiet_while_typing = true
+mic_rim = "#5a1028"
+layer_heatmap = true
+key_trail = true
+trail_ms = 420
+
+[colors]
+running = "#0090ff"
+needs-you = "#ffa000"
+done = "#00d060"
+failed = "#ff3030"
+alert = "#c040ff"
+flash = "#b8eeff"

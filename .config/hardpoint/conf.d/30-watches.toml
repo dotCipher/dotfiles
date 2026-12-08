@@ -1,0 +1,30 @@
+# Hardware watches (always route to the dedicated alert slot + right corner LED 3, never agent keys).
+
+[[watch]]
+device = "apple/macbook-pro-mac16-6"
+capability = "battery.level"
+below = 20
+say = "Laptop battery is low"
+color = "#c040ff"
+
+[[watch]]
+device = "logitech/mx-master-3"
+capability = "battery.level"
+below = 15
+say = "Mouse battery is low"
+color = "#c040ff"
+
+[[watch]]
+device = "bose/nc-700"
+capability = "battery.level"
+below = 20
+say = "Bose headphones battery is low"
+color = "#c040ff"
+
+[[watch]]
+device = "seagate/expansion-2322"
+capability = "storage.health"
+equals = "Failing"
+say = "External drive reports Failing"
+color = "#ff5020"
+every_secs = 3600

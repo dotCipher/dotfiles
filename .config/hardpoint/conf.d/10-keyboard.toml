@@ -1,0 +1,61 @@
+# 4-zone ZSA Moonlander Mark I layout (confirmed 0-press keys across telemetry).
+
+# Dedicated physical Approve/Keep (left bottom row, 2nd from left) and Decline/Revert
+# (right bottom row, 2nd from right).
+[gate]
+key = 28
+decline_key = 66
+
+# Pressing a lit pressable agent slot focuses the matching tmux pane + raises Alacritty.
+# Pressing the violet alert slot pops a desktop notification with the hardware watch alert.
+[actions]
+agent_press = """HARDPOINT_TERMINAL=Alacritty "$HOME/.config/hardpoint/scripts/focus-session.sh" ; echo "$(date +%H:%M:%S) key=$HARDPOINT_KEY state=$HARDPOINT_STATE source=$HARDPOINT_SOURCE title=$HARDPOINT_TITLE" >> "$HOME/.local/state/hardpoint/actions.log\""""
+
+# Zone 1: Right inner column (rows 1 & 3) — pressable agent slots
+[[slot]]
+key = 36
+kind = "agent"
+pressable = true
+
+[[slot]]
+key = 50
+kind = "agent"
+pressable = true
+
+# Zone 2: Left top-inner corner — dedicated violet/coral hardware watch inbox
+[[slot]]
+key = 6
+kind = "alert"
+pressable = true
+
+# Zone 1 overflow (display-only)
+[[slot]]
+key = 13
+kind = "agent"
+
+[[slot]]
+key = 20
+kind = "agent"
+
+[[slot]]
+key = 43
+kind = "agent"
+
+# Zone 4: Left outer row 2 — one-press read-only workstation preflight
+[[slot]]
+key = 7
+kind = "fixed"
+pressable = true
+color = "#00c8c8"
+command = "$HOME/.config/hardpoint/scripts/preflight-notify.sh"
+
+# Corner hardware status LEDs (independent of key RGB matrix):
+# Left half:  0=running, 1=needs-you, 2=gate approval waiting
+# Right half: 3=hardware alert, 4=microphone live ("on air"), 5=urgent agent queue overflow
+[status_leds]
+running = 0
+needs_you = 1
+waiting = 2
+alert = 3
+mic = 4
+overflow = 5
