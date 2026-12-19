@@ -1,26 +1,28 @@
 # Circadian brightness, palette, action-queue priority, and composable C+D+E lighting effects.
+# Tuned for Moonlander physical switch LEDs (where firmware multiplies RGB by board brightness).
 
-# Smooth 45-minute dusk/dawn ramp; night stays clearly legible on Moonlander hardware.
+# Smooth 45-minute dusk/dawn ramp; keep night high so warm low-blue tones stay clearly legible.
 [brightness]
 day = 1.0
-night = 0.80
+night = 0.90
 night_start = 21
 night_end = 7
 ramp_mins = 45
 
-# Cool quiet charcoal by day, warm low-blue charcoal at night; 2-minute hold on finished green keys.
+# `idle = "hold"` keeps your Living Horizon lighting active even when 0 agents are running.
 [lighting]
-idle = "release"
-base = "#0a0c10"
-base_night = "#140a04"
+idle = "hold"
+base = "#1e2a3c"
+base_night = "#381c0c"
+empty_slot = "#12161e"
 done_hold_secs = 120
 fixed_holds_idle = false
 promote_done = true
 
 [lighting.layers]
-"1" = "#081424"
-"2" = "#180a24"
-"3" = "#081c14"
+"1" = "#1c4a82"
+"2" = "#4a1c78"
+"3" = "#185e42"
 
 # Composable dynamic effects (slots + gate approvals always paint crisply on top):
 #   C: Living Horizon circadian gradient + subtle OpenCode fleet tide (calms while typing)
@@ -28,11 +30,13 @@ promote_done = true
 #   E: Subtle reactive afterglow on recently pressed keys (flip key_trail = false anytime)
 [lighting.effects]
 ambient = "horizon"
+horizon_day = "#2c4c78"
+horizon_night = "#6e3410"
 quiet_while_typing = true
-mic_rim = "#5a1028"
+mic_rim = "#c82050"
 layer_heatmap = true
 key_trail = true
-trail_ms = 420
+trail_ms = 480
 
 [colors]
 running = "#0090ff"
